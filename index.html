@@ -752,6 +752,144 @@
 
   </footer>
 
+  <!-- FLOATING REVIEW WIDGET -->
+  <div class="review-widget" id="reviewWidget">
+
+    <!-- Floating trigger -->
+    <button
+      class="review-trigger"
+      id="reviewTrigger"
+      type="button"
+      aria-expanded="false"
+      aria-controls="reviewPanel"
+    >
+      <span class="review-trigger-icon" aria-hidden="true">✳</span>
+      <span>Reviews</span>
+    </button>
+
+    <!-- Review panel -->
+    <section
+      class="review-panel"
+      id="reviewPanel"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="reviewPanelTitle"
+      aria-hidden="true"
+      inert
+    >
+
+      <div class="review-panel-header">
+        <div>
+          <span class="review-eyebrow">THE GLASSORA EXPERIENCE</span>
+          <h2 id="reviewPanelTitle">Client voices.</h2>
+        </div>
+
+        <button
+          class="review-close"
+          id="reviewClose"
+          type="button"
+          aria-label="Close reviews"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="review-panel-content">
+
+        <div class="review-intro">
+          <span class="review-stars" aria-label="Five stars">★★★★★</span>
+          <p>Your experience matters to us.</p>
+        </div>
+
+        <!-- Approved reviews will appear here -->
+        <div class="review-list" id="reviewList" aria-live="polite">
+          <div class="review-empty">
+            <span class="review-empty-mark">✳</span>
+            <h3>Be the first to share.</h3>
+            <p>
+              There are no published reviews yet.
+              We'd love to hear about your experience.
+            </p>
+          </div>
+        </div>
+
+        <!-- Review form -->
+        <div class="review-form-area">
+
+          <div class="review-form-heading">
+            <span>SHARE YOUR EXPERIENCE</span>
+            <h3>Write a review.</h3>
+          </div>
+
+          <form id="reviewForm">
+
+            <div class="review-field">
+              <label for="reviewName">Your name</label>
+              <input
+                type="text"
+                id="reviewName"
+                name="reviewName"
+                placeholder="Enter your name"
+                maxlength="50"
+                required
+              >
+            </div>
+
+            <fieldset class="review-rating-field">
+              <legend>Your rating</legend>
+
+              <div
+                class="review-rating"
+                id="reviewRating"
+                role="radiogroup"
+                aria-label="Choose a rating"
+              >
+                <button type="button" class="rating-star" data-rating="1" role="radio" aria-checked="false" aria-label="1 star">★</button>
+                <button type="button" class="rating-star" data-rating="2" role="radio" aria-checked="false" aria-label="2 stars">★</button>
+                <button type="button" class="rating-star" data-rating="3" role="radio" aria-checked="false" aria-label="3 stars">★</button>
+                <button type="button" class="rating-star" data-rating="4" role="radio" aria-checked="false" aria-label="4 stars">★</button>
+                <button type="button" class="rating-star" data-rating="5" role="radio" aria-checked="false" aria-label="5 stars">★</button>
+              </div>
+            </fieldset>
+
+            <div class="review-field">
+              <label for="reviewMessage">Your review</label>
+              <textarea
+                id="reviewMessage"
+                name="reviewMessage"
+                placeholder="Tell us about your experience..."
+                rows="4"
+                maxlength="500"
+                required
+              ></textarea>
+            </div>
+
+            <button class="review-submit" type="submit">
+              SUBMIT REVIEW <span aria-hidden="true">↗</span>
+            </button>
+
+            <p
+              class="review-form-status"
+              id="reviewFormStatus"
+              role="status"
+              aria-live="polite"
+            ></p>
+
+            <p class="review-disclaimer">
+              Reviews are submitted for approval before publication.
+            </p>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+
   <!-- PROJECT PREVIEW MODAL -->
   <div
     class="project-overlay"

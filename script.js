@@ -1237,6 +1237,163 @@
   });
 
 
+
+  /* ---------- FLOATING REVIEW WIDGET ---------- */
+
+  const reviewWidget = $("#reviewWidget");
+  const reviewTrigger = $("#reviewTrigger");
+  const reviewPanel = $("#reviewPanel");
+  const reviewClose = $("#reviewClose");
+  const reviewForm = $("#reviewForm");
+  const reviewRating = $("#reviewRating");
+  const reviewFormStatus = $("#reviewFormStatus");
+  const reviewDisclaimer = $(".review-disclaimer", reviewForm || document);
+
+  let selectedReviewRating = 0;
+  let previousReviewFocus = null;
+
+  const reviewFocusableSelector =
+    "button:not(:disabled), input:not(:disabled), textarea:not(:disabled), a[href], [tabindex]:not([tabindex='-1'])";
+
+  function openReviewWidget() {
+    if (!reviewWidget || !reviewPanel || !reviewTrigger) return;
+
+    // Keep the floating panel from remaining open behind another overlay.
+    if (menuOverlay?.classList.contains("open") ||
+        projectOverlay?.classList.contains("open")) {
+      return;
+    }
+
+    previousReviewFocus = document.activeElement;
+    reviewPanel.classList.add("is-open");
+    reviewPanel.setAttribute("aria-hidden", "false");
+    reviewPanel.removeAttribute("inert");
+    reviewTrigger.setAttribute("aria-expanded", "true");
+
+    reviewClose?.focus({ preventScroll: true });
+    refreshCursorAtPointer?.();
+  }
+
+  function closeReviewWidget({ restoreFocus = true } = {}) {
+    if (!reviewPanel || !reviewTrigger) return;
+
+    reviewPanel.classList.remove("is-open");
+    reviewPanel.setAttribute("aria-hidden", "true");
+    reviewPanel.setAttribute("inert", "");
+    reviewTrigger.setAttribute("aria-expanded", "false");
+
+    if (restoreFocus && previousReviewFocus instanceof HTMLElement) {
+      previousReviewFocus.focus({ preventScroll: true });
+    }
+
+    refreshCursorAtPointer?.();
+  }
+
+  reviewTrigger?.addEventListener("click", () => {
+    if (reviewPanel?.classList.contains("is-open")) {
+      closeReviewWidget();
+    } else {
+      openReviewWidget();
+    }
+  });
+
+  reviewClose?.addEventListener("click", () => {
+    closeReviewWidget();
+  });
+
+  reviewPanel?.addEventListener("click", (event) => {
+    if (event.target === reviewPanel) {
+      closeReviewWidget();
+    }
+  });
+
+  reviewPanel?.addEventListener("keydown", (event) => {
+    trapFocus(event, reviewPanel, reviewFocusableSelector);
+  });
+
+  // Star selection
+  const reviewStars = $$(".rating-star", reviewRating || document);
+
+  function updateReviewRating(rating) {
+    selectedReviewRating = rating;
+
+    reviewStars.forEach((star) => {
+      const starRating = Number(star.dataset.rating);
+      const isSelected = starRating <= rating;
+
+      star.classList.toggle("is-selected", isSelected);
+      star.setAttribute("aria-checked", String(starRating === rating));
+    });
+  }
+
+  reviewStars.forEach((star, index) => {
+    star.addEventListener("click", () => {
+      updateReviewRating(Number(star.dataset.rating));
+    });
+
+    star.addEventListener("keydown", (event) => {
+      if (
+        event.key !== "ArrowRight" &&
+        event.key !== "ArrowLeft" &&
+        event.key !== "Home" &&
+        event.key !== "End"
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+
+      let nextIndex = index;
+
+      if (event.key === "ArrowRight") nextIndex = (index + 1) % reviewStars.length;
+      if (event.key === "ArrowLeft") {
+        nextIndex = (index - 1 + reviewStars.length) % reviewStars.length;
+      }
+      if (event.key === "Home") nextIndex = 0;
+      if (event.key === "End") nextIndex = reviewStars.length - 1;
+
+      const nextStar = reviewStars[nextIndex];
+      updateReviewRating(Number(nextStar.dataset.rating));
+      nextStar.focus();
+    });
+  });
+
+  // Explain the current frontend-only demo state clearly.
+  if (reviewDisclaimer) {
+    reviewDisclaimer.textContent =
+      "Demo only: reviews are not saved or sent yet. Backend connection is needed.";
+  }
+
+  reviewForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    if (!reviewFormStatus) return;
+
+    const nameInput = $("#reviewName", reviewForm);
+    const messageInput = $("#reviewMessage", reviewForm);
+    const name = nameInput?.value.trim() || "";
+    const message = messageInput?.value.trim() || "";
+
+    if (!name || !message) {
+      reviewFormStatus.textContent = "Please complete your name and review.";
+      return;
+    }
+
+    if (selectedReviewRating < 1 || selectedReviewRating > 5) {
+      reviewFormStatus.textContent = "Please select a star rating before submitting.";
+      reviewStars[0]?.focus();
+      return;
+    }
+
+    // No backend is connected yet, so do not pretend this was stored.
+    reviewFormStatus.textContent =
+      "Thanks for trying the review form! This demo does not save or publish reviews yet.";
+
+    reviewForm.reset();
+    updateReviewRating(0);
+  });
+
+
   /* ---------- CURRENT YEAR ---------- */
 
   const currentYear = $("#currentYear");
