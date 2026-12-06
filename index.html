@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#182635">
+  <meta name="description" content="GLASSORA — architectural glass, thoughtfully designed.">
+  <title>GLASSORA — The Art of Glass</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div class="site-loader" id="siteLoader" aria-hidden="true">
+    <div class="loader-mark">GLASS<span>ORA</span><i>.</i></div>
+    <div class="loader-caption">A CLEARER WAY TO SEE SPACE</div>
+    <div class="loader-line"><span></span></div>
+  </div>
+
+  <!-- SCROLL PROGRESS -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true">
+    <span></span>
+  </div>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header class="site-header" id="siteHeader">
+
+    <a href="#home" class="brand" aria-label="GLASSORA home">
+      GLASS<span>ORA</span><i>.</i>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#studio" class="nav-link">Studio</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#projects" class="nav-link">Work</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#contact" class="nav-link nav-contact">Contact <span>↗</span></a>
+    </nav>
+
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="menuOverlay"
+    >
+      <span></span>
+      <span></span>
+    </button>
+
+  </header>
+
+  <!-- MOBILE / FULL-SCREEN MENU -->
+  <div
+    class="menu-overlay"
+    id="menuOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Site navigation"
+    aria-hidden="true"
+    inert
+  >
+
+    <div class="menu-top">
+      <a href="#home" class="brand menu-brand" aria-label="GLASSORA home">
+        GLASS<span>ORA</span><i>.</i>
+      </a>
+
+      <button
+        class="menu-close"
+        id="menuClose"
+        type="button"
+        aria-label="Close navigation menu"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="menu-content">
+
+      <div class="menu-links">
+
+        <a href="#home" class="menu-link" data-preview="home">
+          <span class="menu-number">01</span>
+          <span>Home</span>
+          <span class="menu-arrow">↗</span>
+        </a>
+
+        <a href="#studio" class="menu-link" data-preview="studio">
+          <span class="menu-number">02</span>
+          <span>Studio</span>
+          <span class="menu-arrow">↗</span>
+        </a>
+
+        <a href="#services" class="menu-link" data-preview="services">
+          <span class="menu-number">03</span>
+          <span>Services</span>
+          <span class="menu-arrow">↗</span>
+        </a>
+
+        <a href="#projects" class="menu-link" data-preview="projects">
+          <span class="menu-number">04</span>
+          <span>Work</span>
+          <span class="menu-arrow">↗</span>
+        </a>
+
+        <a href="#about" class="menu-link" data-preview="about">
+          <span class="menu-number">05</span>
+          <span>About</span>
+          <span class="menu-arrow">↗</span>
+        </a>
+
+        <a href="#contact" class="menu-link" data-preview="contact">
+          <span class="menu-number">06</span>
+          <span>Contact</span>
+          <span class="menu-arrow">↗</span>
+        </a>
+
+      </div>
+
+      <div class="menu-preview">
+        <div class="menu-preview-image" id="menuPreviewImage"></div>
+        <span class="menu-preview-label" id="menuPreviewLabel">
+          EXPLORE GLASSORA
+        </span>
+      </div>
+
+    </div>
+
+    <div class="menu-bottom">
+      <span>ARCHITECTURAL GLASS SOLUTIONS</span>
+      <span>DESIGNED TO DEFINE SPACE.</span>
+    </div>
+
+  </div>
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+      <div class="hero-content">
+
+        <div class="eyebrow hero-eyebrow reveal">
+          <span class="eyebrow-line"></span>
+          ARCHITECTURAL GLASS SOLUTIONS
+        </div>
+
+        <h1 class="hero-title reveal">
+          The art of<br>
+          seeing <span>through.</span>
+        </h1>
+
+        <div class="hero-bottom reveal">
+
+          <p class="hero-description">
+            We shape spaces with glass — bringing clarity,
+            openness and quiet sophistication into everyday architecture.
+          </p>
+
+          <a href="#projects" class="circle-link" aria-label="Explore our work">
+            <span>EXPLORE<br>OUR WORK</span>
+            <span class="circle-link-arrow" aria-hidden="true">↘</span>
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="hero-side-note">
+        <span>01 / 06</span>
+        <span>THE GLASSORA EXPERIENCE</span>
+      </div>
+
+      <div class="hero-bottom-line">
+        <span>PRECISION</span>
+        <span>SIMPLICITY</span>
+        <span>TIMELESS DESIGN</span>
+      </div>
+
+    </section>
+
+    <!-- STUDIO SECTION -->
+    <section class="studio-section section-light" id="studio">
+
+      <div class="section-inner">
+
+        <div class="section-topline reveal">
+          <span>01 / STUDIO</span>
+          <span>OUR APPROACH</span>
+        </div>
+
+        <div class="studio-layout">
+
+          <div class="studio-heading reveal">
+            <span class="small-label">A DIFFERENT PERSPECTIVE</span>
+
+            <h2>
+              Space deserves<br>
+              to <span>breathe.</span>
+            </h2>
+          </div>
+
+          <div class="studio-content reveal">
+
+            <p class="studio-lead">
+              Glass is more than a material.
+              It is a way of transforming how we experience space.
+            </p>
+
+            <p class="studio-description">
+              At GLASSORA, we believe in the balance between
+              functionality and design. From subtle architectural
+              details to defining interior elements, every glass
+              installation should feel intentional.
+            </p>
+
+            <a href="#about" class="text-link">
+              DISCOVER OUR APPROACH
+              <span>↗</span>
+            </a>
+
+          </div>
+
+        </div>
+
+        <div class="studio-image-wrap reveal">
+            <img
+              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85"
+              alt="Contemporary architectural interior with open glass elements"
+              loading="lazy"
+              decoding="async"
+              width="1800"
+              height="1012"
+            >
+
+          <div class="studio-image-caption">
+            <span>DESIGN THAT LETS LIGHT IN</span>
+            <span>GLASSORA / 001</span>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services-section section-dark" id="services">
+
+      <div class="section-inner">
+
+        <div class="section-topline reveal">
+          <span>02 / WHAT WE DO</span>
+          <span>OUR SERVICES</span>
+        </div>
+
+        <div class="services-intro reveal">
+
+          <div>
+            <span class="small-label">CRAFTED WITH CLARITY</span>
+            <h2>
+              Solutions for<br>
+              <span>every space.</span>
+            </h2>
+          </div>
+
+          <p>
+            Thoughtfully designed glass applications
+            that combine everyday function with architectural character.
+          </p>
+
+        </div>
+
+        <div class="services-list">
+
+          <!-- SERVICE 01 -->
+          <article class="service-row reveal" data-service-row="railings">
+
+            <div class="service-number">01</div>
+
+            <div class="service-info">
+              <h3>Railings &amp; Handrails</h3>
+              <p>
+                Clean, secure and minimal glass railing systems
+                that preserve openness and visual flow.
+              </p>
+
+              <button
+                class="service-explore"
+                type="button"
+                data-service-filter="railings"
+              >
+                EXPLORE PROJECTS <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+
+            <div class="service-image">
+              <img
+                src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85"
+                alt="Modern interior with glass railing"
+                loading="lazy"
+                decoding="async"
+                width="900"
+                height="600"
+              >
+            </div>
+
+            <div class="service-arrow" aria-hidden="true">↗</div>
+
+          </article>
+
+          <!-- SERVICE 02 -->
+          <article class="service-row reveal" data-service-row="showers">
+
+            <div class="service-number">02</div>
+
+            <div class="service-info">
+              <h3>Shower Enclosures</h3>
+              <p>
+                Elegant shower enclosures that create
+                a cleaner, brighter and more open bathroom.
+              </p>
+
+              <button
+                class="service-explore"
+                type="button"
+                data-service-filter="showers"
+              >
+                EXPLORE PROJECTS <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+
+            <div class="service-image">
+              <img
+                src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=900&q=85"
+                alt="Contemporary bathroom with glass shower enclosure"
+                loading="lazy"
+                decoding="async"
+                width="900"
+                height="600"
+              >
+            </div>
+
+            <div class="service-arrow" aria-hidden="true">↗</div>
+
+          </article>
+
+          <!-- SERVICE 03 -->
+          <article class="service-row reveal" data-service-row="partitions">
+
+            <div class="service-number">03</div>
+
+            <div class="service-info">
+              <h3>Glass Doors &amp; Partitions</h3>
+              <p>
+                Flexible glass partitions and doors
+                that define spaces without closing them off.
+              </p>
+
+              <button
+                class="service-explore"
+                type="button"
+                data-service-filter="partitions"
+              >
+                EXPLORE PROJECTS <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+
+            <div class="service-image">
+              <img
+                src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85"
+                alt="Modern workspace with glass partitions"
+                loading="lazy"
+                decoding="async"
+                width="900"
+                height="600"
+              >
+            </div>
+
+            <div class="service-arrow" aria-hidden="true">↗</div>
+
+          </article>
+
+          <!-- SERVICE 04 -->
+          <article class="service-row reveal" data-service-row="special">
+
+            <div class="service-number">04</div>
+
+            <div class="service-info">
+              <h3>Specialised Glass Works</h3>
+              <p>
+                Distinctive glass applications tailored
+                to unique architectural and interior requirements.
+              </p>
+
+              <button
+                class="service-explore"
+                type="button"
+                data-service-filter="special"
+              >
+                EXPLORE PROJECTS <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+
+            <div class="service-image">
+              <img
+                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85"
+                alt="Contemporary architectural interior"
+                loading="lazy"
+                decoding="async"
+                width="900"
+                height="600"
+              >
+            </div>
+
+            <div class="service-arrow" aria-hidden="true">↗</div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- PROJECT GALLERY -->
+    <section class="projects-section section-light" id="projects">
+
+      <div class="section-inner">
+
+        <div class="section-topline reveal">
+          <span>03 / SELECTED WORK</span>
+          <span>PROJECT GALLERY</span>
+        </div>
+
+        <div class="projects-heading reveal">
+
+          <div>
+            <span class="small-label">A STUDY IN TRANSPARENCY</span>
+            <h2>
+              Made to be<br>
+              <span>experienced.</span>
+            </h2>
+          </div>
+
+          <p>
+            Explore different applications of glass
+            through a collection of architectural references.
+          </p>
+
+        </div>
+
+        <!-- GALLERY FILTERS -->
+        <div class="gallery-toolbar reveal">
+
+          <div class="gallery-filters" role="group" aria-label="Filter projects">
+
+            <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">
+              All works <span>20</span>
+            </button>
+
+            <button class="filter-btn" type="button" data-filter="railings" aria-pressed="false">
+              Railings <span>05</span>
+            </button>
+
+            <button class="filter-btn" type="button" data-filter="showers" aria-pressed="false">
+              Showers <span>05</span>
+            </button>
+
+            <button class="filter-btn" type="button" data-filter="partitions" aria-pressed="false">
+              Partitions <span>05</span>
+            </button>
+
+            <button class="filter-btn" type="button" data-filter="special" aria-pressed="false">
+              Special works <span>05</span>
+            </button>
+
+          </div>
+
+          <div class="gallery-controls">
+            <button
+              class="gallery-control"
+              id="galleryPrev"
+              type="button"
+              aria-label="Scroll gallery left"
+            >
+              ←
+            </button>
+
+            <button
+              class="gallery-control"
+              id="galleryNext"
+              type="button"
+              aria-label="Scroll gallery right"
+            >
+              →
+            </button>
+          </div>
+
+        </div>
+
+        <!-- PROJECTS ARE CREATED BY JAVASCRIPT -->
+        <div
+          class="gallery-track"
+          id="galleryTrack"
+          aria-live="polite"
+        ></div>
+
+        <div class="gallery-footer reveal">
+          <span id="galleryStatus">SHOWING 20 ARCHITECTURAL REFERENCES</span>
+          <span>VISUAL REFERENCES · REPRESENTATIVE ARCHITECTURAL IMAGERY</span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section section-dark" id="about">
+
+      <div class="section-inner">
+
+        <div class="section-topline reveal">
+          <span>04 / THE THINKING</span>
+          <span>ABOUT GLASSORA</span>
+        </div>
+
+        <div class="about-layout">
+
+          <div class="about-heading reveal">
+            <span class="small-label">BEYOND THE MATERIAL</span>
+
+            <h2>
+              Less barrier.<br>
+              More <span>possibility.</span>
+            </h2>
+          </div>
+
+          <div class="about-content reveal">
+
+            <p class="about-lead">
+              Good design doesn't need to demand attention.
+              Sometimes, its greatest strength is how naturally
+              it belongs.
+            </p>
+
+            <p>
+              GLASSORA represents a design-led approach to
+              architectural glass solutions. We focus on the
+              relationship between material, light and space —
+              where simplicity becomes a defining feature.
+            </p>
+
+            <div class="about-values">
+
+              <div class="about-value">
+                <span>01</span>
+                <h3>Clarity</h3>
+                <p>Keeping spaces visually open and balanced.</p>
+              </div>
+
+              <div class="about-value">
+                <span>02</span>
+                <h3>Precision</h3>
+                <p>Giving attention to detail and finish.</p>
+              </div>
+
+              <div class="about-value">
+                <span>03</span>
+                <h3>Purpose</h3>
+                <p>Making every element feel intentional.</p>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="about-bottom-line reveal">
+          <span>GLASSORA</span>
+          <span>THE ART OF SEEING THROUGH.</span>
+          <span>EST. WITH PURPOSE</span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section section-dark" id="contact">
+
+      <div class="section-inner">
+
+        <div class="section-topline reveal">
+          <span>05 / GET IN TOUCH</span>
+          <span>LET'S CONNECT</span>
+        </div>
+
+        <div class="contact-layout">
+
+          <div class="contact-heading reveal">
+
+            <span class="small-label">HAVE A SPACE IN MIND?</span>
+
+            <h2>
+              Let's make<br>
+              room for <span>ideas.</span>
+            </h2>
+
+            <p>
+              Have a project, a question or simply an idea
+              worth exploring? We'd love to hear from you.
+            </p>
+
+          </div>
+
+          <div class="contact-options reveal">
+
+            <!-- INSTAGRAM -->
+            <a
+              href="#"
+              class="contact-card"
+              id="instagramLink"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+                </svg>
+              </div>
+
+              <div class="contact-card-text">
+                <span>FOLLOW ALONG</span>
+                <h3>Instagram</h3>
+                <p id="instagramText">Connect with us</p>
+              </div>
+
+              <span class="contact-card-arrow" aria-hidden="true">↗</span>
+
+            </a>
+
+            <!-- WHATSAPP -->
+            <a
+              href="#"
+              class="contact-card"
+              id="whatsappLink"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M9 8.5c.3 2.2 2.3 4.2 4.5 4.5l1-1 2 1c-.3 1.5-1.3 2-2.5 2-3.2-.3-6.2-3.3-6.5-6.5 0-1.2.5-2.2 2-2.5l1 2-1 1Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                </svg>
+              </div>
+
+              <div class="contact-card-text">
+                <span>START A CONVERSATION</span>
+                <h3>WhatsApp</h3>
+                <p id="whatsappText">Let's talk about your project</p>
+              </div>
+
+              <span class="contact-card-arrow" aria-hidden="true">↗</span>
+
+            </a>
+
+            <!-- PHONE -->
+            <a
+              href="#"
+              class="contact-card"
+              id="phoneLink"
+            >
+
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M7 3h3l1.5 4-2 1.5a14 14 0 0 0 6 6l1.5-2 4 1.5v3c0 1.1-.9 2-2 2C10.2 19 5 13.8 5 7c0-1.1.9-2 2-2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+              </div>
+
+              <div class="contact-card-text">
+                <span>DIRECT ENQUIRIES</span>
+                <h3>Phone</h3>
+                <p id="phoneText">Get in touch with us</p>
+              </div>
+
+              <span class="contact-card-arrow" aria-hidden="true">↗</span>
+
+            </a>
+
+            <p class="contact-status" id="contactStatus" role="status" aria-live="polite"></p>
+
+          </div>
+
+        </div>
+
+        <div class="contact-bottom reveal">
+          <span>GOOD IDEAS START WITH A CONVERSATION.</span>
+          <a href="#home">BACK TO TOP ↑</a>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <div class="footer-main">
+
+      <a href="#home" class="footer-brand">
+        GLASS<span>ORA</span><i>.</i>
+      </a>
+
+      <p>
+        Architectural glass.<br>
+        Thoughtfully considered.
+      </p>
+
+      <a href="#home" class="footer-top">
+        BACK TO THE TOP <span>↑</span>
+      </a>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="currentYear"></span> GLASSORA</span>
+      <span>DESIGNED WITH CLARITY.</span>
+      <span>ALL RIGHTS RESERVED.</span>
+    </div>
+
+  </footer>
+
+  <!-- PROJECT PREVIEW MODAL -->
+  <div
+    class="project-overlay"
+    id="projectOverlay"
+    aria-hidden="true"
+    inert
+  >
+
+    <div
+      class="project-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="projectTitle"
+      aria-describedby="projectDescription"
+    >
+
+      <div class="modal-top">
+
+        <span class="modal-brand">
+          GLASSORA <i>.</i>
+        </span>
+
+        <button
+          class="modal-close"
+          id="modalClose"
+          type="button"
+          aria-label="Close project preview"
+        >
+          <span></span>
+          <span></span>
+        </button>
+
+      </div>
+
+      <div class="modal-content">
+
+        <div class="modal-image-wrap">
+
+          <img
+            id="projectMainImage"
+            alt=""
+            decoding="async"
+          >
+
+          <div class="modal-image-nav">
+            <button
+              class="modal-nav-btn"
+              id="modalPrevImage"
+              type="button"
+              aria-label="Previous project image"
+            >
+              ←
+            </button>
+            <button
+              class="modal-nav-btn"
+              id="modalNextImage"
+              type="button"
+              aria-label="Next project image"
+            >
+              →
+            </button>
+          </div>
+
+          <div class="modal-image-counter" id="projectImageCounter">
+            01 / 03
+          </div>
+
+        </div>
+
+        <div class="modal-details">
+
+          <div class="modal-project-meta">
+            <span id="projectCategory">PROJECT CATEGORY</span>
+            <span>GLASSORA / SELECTED WORK</span>
+          </div>
+
+          <h2 id="projectTitle">Project title</h2>
+
+          <p id="projectDescription">
+            Project description.
+          </p>
+
+          <div
+            class="modal-thumbnails"
+            id="projectThumbs"
+            aria-label="Project images"
+          ></div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-bottom">
+        <span>VISUAL REFERENCE</span>
+        <span>DESIGN THROUGH CLARITY.</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
