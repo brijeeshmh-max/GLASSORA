@@ -325,6 +325,16 @@
         "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
       label: "THE THINKING BEHIND GLASSORA"
     },
+    reviews: {
+      image:
+        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
+      label: "CLIENT EXPERIENCES"
+    },
+    inquiry: {
+      image:
+        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=80",
+      label: "LET'S START YOUR PROJECT"
+    },
     contact: {
       image:
         "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
@@ -1068,6 +1078,8 @@
 
   /* ---------- GLOBAL MODAL & ESCAPE KEYS ---------- */
 
+  const reviewOverlay = $("#reviewOverlay");
+
   document.addEventListener("keydown", (event) => {
     if (projectOverlay?.classList.contains("open")) {
       if (event.key === "Escape") {
@@ -1090,6 +1102,11 @@
 
     if (event.key === "Escape" && menuOverlay?.classList.contains("open")) {
       closeMenu();
+      return;
+    }
+
+    if (event.key === "Escape" && reviewOverlay?.classList.contains("is-open")) {
+      closeReviewModal();
     }
   });
 
@@ -1238,16 +1255,380 @@
 
 
 
-  /* ---------- FLOATING REVIEW WIDGET ---------- */
+  /* ---------- SMART PROJECT INQUIRY ---------- */
 
-  const reviewWidget = $("#reviewWidget");
-  const reviewTrigger = $("#reviewTrigger");
-  const reviewPanel = $("#reviewPanel");
-  const reviewClose = $("#reviewClose");
+  const inquiryForm = $("#projectInquiryForm");
+  const inquirySteps = $$("[data-inquiry-step]", inquiryForm || document);
+  const inquiryStepLabels = $$("[data-step-label]");
+  const inquiryStepCount = $("#inquiryStepCount");
+  const inquiryProgressTrack = $("#inquiryProgressTrack");
+  const inquiryProgressBar = $("#inquiryProgressBar");
+  const inquiryStatus = $("#inquiryFormStatus");
+  const inquiryLiveStatus = inquiryForm ? document.createElement("p") : null;
+  const inquiryWhatsAppButton = $("#inquiryWhatsAppButton");
+  const inquiryImageInput = $("#inquiryImages");
+  const inquiryImagePreviews = $("#inquiryImagePreviews");
+
+  let currentInquiryStep = 1;
+  let inquiryImages = [];
+  const MAX_INQUIRY_IMAGES = 5;
+  const MAX_INQUIRY_IMAGE_SIZE = 5 * 1024 * 1024;
+
+  if (inquiryLiveStatus) {
+    inquiryLiveStatus.className = "inquiry-form-status inquiry-validation-status";
+    inquiryLiveStatus.setAttribute("role", "status");
+    inquiryLiveStatus.setAttribute("aria-live", "polite");
+    inquiryForm.prepend(inquiryLiveStatus);
+  }
+
+  function setInquiryStatus(message, isError = false) {
+    [inquiryStatus, inquiryLiveStatus].filter(Boolean).forEach((status) => {
+      status.textContent = message;
+      status.classList.toggle("is-error", isError);
+      status.classList.toggle("is-success", Boolean(message) && !isError);
+    });
+  }
+
+  function updateInquiryProgress(step) {
+    currentInquiryStep = Math.min(4, Math.max(1, step));
+
+    inquirySteps.forEach((panel) => {
+      const panelStep = Number(panel.dataset.inquiryStep);
+      const isActive = panelStep === currentInquiryStep;
+      panel.hidden = !isActive;
+      panel.classList.toggle("is-active", isActive);
+      panel.setAttribute("aria-hidden", String(!isActive));
+    });
+
+    inquiryStepLabels.forEach((label) => {
+      const labelStep = Number(label.dataset.stepLabel);
+      label.classList.toggle("is-active", labelStep === currentInquiryStep);
+      label.classList.toggle("is-complete", labelStep < currentInquiryStep);
+      if (labelStep === currentInquiryStep) {
+        label.setAttribute("aria-current", "step");
+      } else {
+        label.removeAttribute("aria-current");
+      }
+    });
+
+    if (inquiryStepCount) {
+      inquiryStepCount.textContent =
+        `STEP ${String(currentInquiryStep).padStart(2, "0")} / 04`;
+    }
+
+    if (inquiryProgressBar) {
+      inquiryProgressBar.style.width = `${(currentInquiryStep / 4) * 100}%`;
+    }
+
+    if (inquiryProgressTrack) {
+      inquiryProgressTrack.setAttribute("aria-valuenow", String(currentInquiryStep));
+    }
+
+    setInquiryStatus("");
+  }
+
+  function getInquiryFieldValue(selector) {
+    return $(selector, inquiryForm)?.value.trim() || "";
+  }
+
+  function validateInquiryDetails() {
+    const name = getInquiryFieldValue("#inquiryName");
+    const phone = getInquiryFieldValue("#inquiryPhone");
+    const location = getInquiryFieldValue("#inquiryLocation");
+    const phoneDigits = phone.replace(/\D/g, "");
+
+    if (!name || !phone || !location) {
+      setInquiryStatus("Please complete your name, WhatsApp number and project location.", true);
+      const firstMissing = ["#inquiryName", "#inquiryPhone", "#inquiryLocation"]
+        .map((selector) => $(selector, inquiryForm))
+        .find((field) => field && !field.value.trim());
+      firstMissing?.focus();
+      return false;
+    }
+
+    if (phoneDigits.length < 7 || phoneDigits.length > 15) {
+      setInquiryStatus("Please enter a valid WhatsApp number, including the country code if needed.", true);
+      $("#inquiryPhone", inquiryForm)?.focus();
+      return false;
+    }
+
+    return true;
+  }
+
+  function validateInquiryServices() {
+    const selected = $$('input[name="inquiryServices"]:checked', inquiryForm);
+    if (!selected.length) {
+      setInquiryStatus("Please select at least one service to continue.", true);
+      $( 'input[name="inquiryServices"]', inquiryForm)?.focus();
+      return false;
+    }
+    return true;
+  }
+
+  function validateInquiryRequirements() {
+    const description = getInquiryFieldValue("#inquiryDescription");
+    if (!description) {
+      setInquiryStatus("Please describe your project before continuing.", true);
+      $("#inquiryDescription", inquiryForm)?.focus();
+      return false;
+    }
+    return true;
+  }
+
+  function selectedInquiryServices() {
+    return $$('input[name="inquiryServices"]:checked', inquiryForm)
+      .map((input) => input.value);
+  }
+
+  function updateInquirySummary() {
+    const name = getInquiryFieldValue("#inquiryName");
+    const phone = getInquiryFieldValue("#inquiryPhone");
+    const location = getInquiryFieldValue("#inquiryLocation");
+    const description = getInquiryFieldValue("#inquiryDescription");
+    const services = selectedInquiryServices();
+
+    const summaryName = $("#summaryName");
+    const summaryPhone = $("#summaryPhone");
+    const summaryLocation = $("#summaryLocation");
+    const summaryServices = $("#summaryServices");
+    const summaryDescription = $("#summaryDescription");
+    const summaryImages = $("#summaryImages");
+
+    if (summaryName) summaryName.textContent = name || "—";
+    if (summaryPhone) summaryPhone.textContent = phone || "—";
+    if (summaryLocation) summaryLocation.textContent = location || "—";
+    if (summaryDescription) summaryDescription.textContent = description || "—";
+
+    if (summaryServices) {
+      summaryServices.replaceChildren();
+      if (!services.length) {
+        summaryServices.textContent = "No services selected.";
+      } else {
+        services.forEach((service) => {
+          const item = document.createElement("span");
+          item.className = "inquiry-summary-service";
+          item.textContent = service;
+          summaryServices.appendChild(item);
+        });
+      }
+    }
+
+    if (summaryImages) {
+      summaryImages.textContent = inquiryImages.length
+        ? `${inquiryImages.length} reference image${inquiryImages.length === 1 ? "" : "s"} selected — attach them manually in WhatsApp.`
+        : "No reference images selected.";
+    }
+  }
+
+  function syncInquiryImageInput() {
+    if (!inquiryImageInput || typeof DataTransfer === "undefined") return;
+    const transfer = new DataTransfer();
+    inquiryImages.forEach((entry) => transfer.items.add(entry.file));
+    inquiryImageInput.files = transfer.files;
+  }
+
+  function renderInquiryImagePreviews() {
+    if (!inquiryImagePreviews) return;
+    inquiryImagePreviews.replaceChildren();
+
+    inquiryImages.forEach((entry, index) => {
+      const card = document.createElement("div");
+      card.className = "inquiry-preview-card";
+
+      const image = document.createElement("img");
+      image.src = entry.url;
+      image.alt = `Selected project reference ${index + 1}`;
+      image.loading = "lazy";
+
+      const details = document.createElement("span");
+      details.className = "inquiry-image-preview-name";
+      details.textContent = entry.file.name;
+      details.title = entry.file.name;
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "inquiry-preview-remove";
+      remove.dataset.removeInquiryImage = String(index);
+      remove.setAttribute("aria-label", `Remove ${entry.file.name}`);
+      remove.textContent = "×";
+
+      card.append(image, details, remove);
+      inquiryImagePreviews.appendChild(card);
+    });
+
+    updateInquirySummary();
+  }
+
+  inquiryImageInput?.addEventListener("change", () => {
+    const incoming = Array.from(inquiryImageInput.files || []);
+    let rejected = 0;
+
+    incoming.forEach((file) => {
+      const duplicate = inquiryImages.some((entry) =>
+        entry.file.name === file.name &&
+        entry.file.size === file.size &&
+        entry.file.lastModified === file.lastModified
+      );
+
+      if (duplicate) return;
+      if (!file.type.startsWith("image/") || !["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        rejected += 1;
+        return;
+      }
+      if (file.size > MAX_INQUIRY_IMAGE_SIZE || inquiryImages.length >= MAX_INQUIRY_IMAGES) {
+        rejected += 1;
+        return;
+      }
+
+      inquiryImages.push({ file, url: URL.createObjectURL(file) });
+    });
+
+    syncInquiryImageInput();
+    renderInquiryImagePreviews();
+
+    if (rejected) {
+      setInquiryStatus(`Some images were not added. You can select up to ${MAX_INQUIRY_IMAGES} images, each no larger than 5 MB, in JPG, PNG or WebP format.`, true);
+    } else {
+      setInquiryStatus("");
+    }
+  });
+
+  inquiryImagePreviews?.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const removeButton = target.closest("[data-remove-inquiry-image]");
+    if (!removeButton) return;
+
+    const index = Number(removeButton.dataset.removeInquiryImage);
+    if (!Number.isInteger(index) || !inquiryImages[index]) return;
+
+    URL.revokeObjectURL(inquiryImages[index].url);
+    inquiryImages.splice(index, 1);
+    syncInquiryImageInput();
+    renderInquiryImagePreviews();
+    setInquiryStatus("");
+  });
+
+  inquiryForm?.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const nextButton = target.closest("[data-inquiry-next]");
+    const backButton = target.closest("[data-inquiry-back]");
+    const editButton = target.closest("[data-inquiry-edit]");
+
+    if (nextButton) {
+      if (currentInquiryStep === 1 && !validateInquiryDetails()) return;
+      if (currentInquiryStep === 2 && !validateInquiryServices()) return;
+      if (currentInquiryStep === 3 && !validateInquiryRequirements()) return;
+
+      if (currentInquiryStep < 4) {
+        if (currentInquiryStep === 3) updateInquirySummary();
+        updateInquiryProgress(currentInquiryStep + 1);
+        const heading = $(".inquiry-step.is-active h3", inquiryForm);
+        heading?.setAttribute("tabindex", "-1");
+        heading?.focus({ preventScroll: true });
+      }
+      return;
+    }
+
+    if (backButton) {
+      if (currentInquiryStep > 1) {
+        updateInquiryProgress(currentInquiryStep - 1);
+        $(".inquiry-step.is-active h3", inquiryForm)?.focus({ preventScroll: true });
+      }
+      return;
+    }
+
+    if (editButton) {
+      const targetStep = Number(editButton.dataset.inquiryEdit);
+      if (targetStep >= 1 && targetStep <= 3) {
+        updateInquiryProgress(targetStep);
+        $(".inquiry-step.is-active h3", inquiryForm)?.focus({ preventScroll: true });
+      }
+    }
+  });
+
+  inquiryForm?.addEventListener("change", (event) => {
+    if (event.target instanceof HTMLInputElement && event.target.name === "inquiryServices") {
+      event.target.closest(".inquiry-service-option")?.classList.toggle("is-selected", event.target.checked);
+    }
+  });
+
+  inquiryWhatsAppButton?.addEventListener("click", () => {
+    if (!validateInquiryDetails()) {
+      updateInquiryProgress(1);
+      validateInquiryDetails();
+      return;
+    }
+    if (!validateInquiryServices()) {
+      updateInquiryProgress(2);
+      validateInquiryServices();
+      return;
+    }
+    if (!validateInquiryRequirements()) {
+      updateInquiryProgress(3);
+      validateInquiryRequirements();
+      return;
+    }
+
+    const businessWhatsApp = (contactDetails.whatsapp || "").replace(/\D/g, "");
+    if (!businessWhatsApp) {
+      setInquiryStatus("GLASSORA's WhatsApp number has not been configured yet. Add it to contactDetails.whatsapp in script.js before sending enquiries.", true);
+      return;
+    }
+
+    updateInquirySummary();
+
+    const message = [
+      "Hello GLASSORA, I'd like to enquire about a project.",
+      "",
+      "PROJECT ENQUIRY",
+      `Name: ${getInquiryFieldValue("#inquiryName")}`,
+      `Customer WhatsApp: ${getInquiryFieldValue("#inquiryPhone")}`,
+      `Project location: ${getInquiryFieldValue("#inquiryLocation")}`,
+      "",
+      "Selected services:",
+      ...selectedInquiryServices().map((service) => `• ${service}`),
+      "",
+      "Project requirements:",
+      getInquiryFieldValue("#inquiryDescription"),
+      "",
+      `Reference images selected: ${inquiryImages.length}`,
+      inquiryImages.length
+        ? "I will attach the reference images separately in this WhatsApp chat."
+        : "No reference images selected.",
+      "",
+      "Thank you."
+    ].join("\n");
+
+    const whatsappURL = `https://wa.me/${businessWhatsApp}?text=${encodeURIComponent(message)}`;
+    const whatsappWindow = window.open(whatsappURL, "_blank");
+
+    if (whatsappWindow) {
+      whatsappWindow.opener = null;
+      setInquiryStatus("WhatsApp should open with your prepared enquiry. Please attach your selected reference images manually before sending.");
+    } else {
+      setInquiryStatus("Your browser blocked the WhatsApp window. Please allow pop-ups and try again.", true);
+    }
+  });
+
+  if (inquiryForm) {
+    inquiryImagePreviews?.classList.add("inquiry-preview-grid");
+    updateInquiryProgress(1);
+    renderInquiryImagePreviews();
+  }
+
+
+  /* ---------- REVIEWS MODAL ---------- */
+
+  const reviewWriteButton = $("#reviewWriteButton");
+  const reviewModalClose = $("#reviewModalClose");
   const reviewForm = $("#reviewForm");
-  const reviewRating = $("#reviewRating");
+  const reviewRatingContainer = $("#reviewRating");
   const reviewFormStatus = $("#reviewFormStatus");
-  const reviewDisclaimer = $(".review-disclaimer", reviewForm || document);
+  const reviewDisclaimer = $("#reviewDisclaimer");
+  const reviewStars = $$(".rating-star", reviewRatingContainer || document);
 
   let selectedReviewRating = 0;
   let previousReviewFocus = null;
@@ -1255,124 +1636,81 @@
   const reviewFocusableSelector =
     "button:not(:disabled), input:not(:disabled), textarea:not(:disabled), a[href], [tabindex]:not([tabindex='-1'])";
 
-  function openReviewWidget() {
-    if (!reviewWidget || !reviewPanel || !reviewTrigger) return;
-
-    // Keep the floating panel from remaining open behind another overlay.
-    if (menuOverlay?.classList.contains("open") ||
-        projectOverlay?.classList.contains("open")) {
-      return;
-    }
+  function openReviewModal() {
+    if (!reviewOverlay || !reviewForm) return;
+    if (menuOverlay?.classList.contains("open") || projectOverlay?.classList.contains("open")) return;
 
     previousReviewFocus = document.activeElement;
-    reviewPanel.classList.add("is-open");
-    reviewPanel.setAttribute("aria-hidden", "false");
-    reviewPanel.removeAttribute("inert");
-    reviewTrigger.setAttribute("aria-expanded", "true");
-
-    reviewClose?.focus({ preventScroll: true });
+    reviewOverlay.classList.add("is-open");
+    reviewOverlay.setAttribute("aria-hidden", "false");
+    reviewOverlay.removeAttribute("inert");
+    document.body.classList.add("review-modal-open");
+    reviewModalClose?.focus({ preventScroll: true });
     refreshCursorAtPointer?.();
   }
 
-  function closeReviewWidget({ restoreFocus = true } = {}) {
-    if (!reviewPanel || !reviewTrigger) return;
+  function closeReviewModal({ restoreFocus = true } = {}) {
+    if (!reviewOverlay) return;
 
-    reviewPanel.classList.remove("is-open");
-    reviewPanel.setAttribute("aria-hidden", "true");
-    reviewPanel.setAttribute("inert", "");
-    reviewTrigger.setAttribute("aria-expanded", "false");
+    reviewOverlay.classList.remove("is-open");
+    reviewOverlay.setAttribute("aria-hidden", "true");
+    reviewOverlay.setAttribute("inert", "");
+    document.body.classList.remove("review-modal-open");
 
     if (restoreFocus && previousReviewFocus instanceof HTMLElement) {
       previousReviewFocus.focus({ preventScroll: true });
     }
-
     refreshCursorAtPointer?.();
   }
 
-  reviewTrigger?.addEventListener("click", () => {
-    if (reviewPanel?.classList.contains("is-open")) {
-      closeReviewWidget();
-    } else {
-      openReviewWidget();
-    }
+  reviewWriteButton?.addEventListener("click", openReviewModal);
+  reviewModalClose?.addEventListener("click", () => closeReviewModal());
+
+  reviewOverlay?.addEventListener("click", (event) => {
+    if (event.target === reviewOverlay) closeReviewModal();
   });
 
-  reviewClose?.addEventListener("click", () => {
-    closeReviewWidget();
+  reviewOverlay?.addEventListener("keydown", (event) => {
+    trapFocus(event, reviewOverlay, reviewFocusableSelector);
   });
-
-  reviewPanel?.addEventListener("click", (event) => {
-    if (event.target === reviewPanel) {
-      closeReviewWidget();
-    }
-  });
-
-  reviewPanel?.addEventListener("keydown", (event) => {
-    trapFocus(event, reviewPanel, reviewFocusableSelector);
-  });
-
-  // Star selection
-  const reviewStars = $$(".rating-star", reviewRating || document);
 
   function updateReviewRating(rating) {
     selectedReviewRating = rating;
-
     reviewStars.forEach((star) => {
       const starRating = Number(star.dataset.rating);
-      const isSelected = starRating <= rating;
-
-      star.classList.toggle("is-selected", isSelected);
+      star.classList.toggle("is-selected", starRating <= rating);
       star.setAttribute("aria-checked", String(starRating === rating));
     });
   }
 
   reviewStars.forEach((star, index) => {
-    star.addEventListener("click", () => {
-      updateReviewRating(Number(star.dataset.rating));
-    });
+    star.addEventListener("click", () => updateReviewRating(Number(star.dataset.rating)));
 
     star.addEventListener("keydown", (event) => {
-      if (
-        event.key !== "ArrowRight" &&
-        event.key !== "ArrowLeft" &&
-        event.key !== "Home" &&
-        event.key !== "End"
-      ) {
-        return;
-      }
-
+      if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
       event.preventDefault();
-
       let nextIndex = index;
-
       if (event.key === "ArrowRight") nextIndex = (index + 1) % reviewStars.length;
-      if (event.key === "ArrowLeft") {
-        nextIndex = (index - 1 + reviewStars.length) % reviewStars.length;
-      }
+      if (event.key === "ArrowLeft") nextIndex = (index - 1 + reviewStars.length) % reviewStars.length;
       if (event.key === "Home") nextIndex = 0;
       if (event.key === "End") nextIndex = reviewStars.length - 1;
-
       const nextStar = reviewStars[nextIndex];
       updateReviewRating(Number(nextStar.dataset.rating));
       nextStar.focus();
     });
   });
 
-  // Explain the current frontend-only demo state clearly.
   if (reviewDisclaimer) {
     reviewDisclaimer.textContent =
-      "Demo only: reviews are not saved or sent yet. Backend connection is needed.";
+      "Demo only: reviews are not saved or published yet. Backend integration will handle Customer IDs, Review IDs and admin approval.";
   }
 
   reviewForm?.addEventListener("submit", (event) => {
     event.preventDefault();
-
     if (!reviewFormStatus) return;
 
-    const nameInput = $("#reviewName", reviewForm);
-    const messageInput = $("#reviewMessage", reviewForm);
-    const name = nameInput?.value.trim() || "";
-    const message = messageInput?.value.trim() || "";
+    const name = $("#reviewName", reviewForm)?.value.trim() || "";
+    const message = $("#reviewMessage", reviewForm)?.value.trim() || "";
 
     if (!name || !message) {
       reviewFormStatus.textContent = "Please complete your name and review.";
@@ -1385,10 +1723,8 @@
       return;
     }
 
-    // No backend is connected yet, so do not pretend this was stored.
     reviewFormStatus.textContent =
-      "Thanks for trying the review form! This demo does not save or publish reviews yet.";
-
+      "Thank you for sharing your experience. This demo does not save or publish reviews yet; backend integration is needed.";
     reviewForm.reset();
     updateReviewRating(0);
   });
