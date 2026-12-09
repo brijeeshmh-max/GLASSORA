@@ -2185,46 +2185,160 @@
   });
 
   if (reviewDisclaimer) {
-    reviewDisclaimer.textContent =
-      "Reviews are submitted for admin approval before publication.";
+  reviewDisclaimer.textContent = "";
+}
+
+  
+reviewForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  if (!reviewFormStatus) return;
+
+  const name =
+    $("#reviewName", reviewForm)?.value.trim() || "";
+
+  const message =
+    $("#reviewMessage", reviewForm)?.value.trim() || "";
+
+  if (!name || !message) {
+    reviewFormStatus.textContent =
+      "Please complete your name and review.";
+    return;
   }
 
-  reviewForm?.addEventListener("submit", (event) => {
-    event.preventDefault();
+  if (
+    selectedReviewRating < 1 ||
+    selectedReviewRating > 5
+  ) {
+    reviewFormStatus.textContent =
+      "Please select a star rating before submitting.";
 
-    if (!reviewFormStatus) return;
+    reviewStars[0]?.focus();
+    return;
+  }
 
-    const name =
-      $("#reviewName", reviewForm)?.value.trim() || "";
+  const submitButton =
+    reviewForm.querySelector('[type="submit"]');
 
-    const message =
-      $("#reviewMessage", reviewForm)?.value.trim() || "";
+  try {
+    if (submitButton) submitButton.disabled = true;
 
-    if (!name || !message) {
-      reviewFormStatus.textContent =
-        "Please complete your name and review.";
+    reviewFormStatus.textContent =
+      "Submitting your review...";
 
-      return;
-    }
+    const response = await fetch(
+      `${API_BASE_URL}/api/reviews`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          customer_name: name,
+          rating: selectedReviewRating,
+          message: message
+        })
+      }
+    );
 
-    if (
-      selectedReviewRating < 1 ||
-      selectedReviewRating > 5
-    ) {
-      reviewFormStatus.textContent =
-        "Please select a star rating before submitting.";
+    const result = await response.json();
 
-      reviewStars[0]?.focus();
-
-      return;
+    if (!response.ok) {
+      throw new Error(
+        result.detail || "Could not submit your review."
+      );
     }
 
     reviewFormStatus.textContent =
-      "Thank you for sharing your experience. Your review will be submitted for approval.";
+      "Thank you! Your review has been submitted successfully and is waiting for admin approval.";
 
     reviewForm.reset();
     updateReviewRating(0);
-  });
+
+  } catch (error) {
+    console.error("Review submission error:", error);
+
+    reviewFormStatus.textContent =
+      error.message ||
+      "Unable to submit your review. Please try again.";
+  } finally {
+    if (submitButton) submitButton.disabled = false;
+  }
+});
+
+
+  /* ---------- LOAD APPROVED PUBLIC REVIEWS ---------- */
+
+  async function loadApprovedReviews() {
+    const reviewsList = $("#reviewsList");
+
+    if (!reviewsList) return;
+
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/api/reviews`
+      );
+
+      if (!response.ok) {
+        throw new Error("Could not load published reviews.");
+      }
+
+      const reviews = await response.json();
+
+      // Show the existing empty state if there are no approved reviews.
+      if (!Array.isArray(reviews) || reviews.length === 0) {
+        return;
+      }
+
+      reviewsList.replaceChildren();
+
+      reviews.forEach((review) => {
+        const card = document.createElement("article");
+        card.className = "review-card";
+
+        const stars = document.createElement("div");
+        stars.className = "review-card-stars";
+        stars.textContent =
+          "★".repeat(Math.max(0, Math.min(5, Number(review.rating) || 0)));
+
+        const message = document.createElement("p");
+        message.className = "review-card-message";
+        message.textContent = review.message || "";
+
+        const footer = document.createElement("div");
+        footer.className = "review-card-footer";
+
+        const name = document.createElement("span");
+        name.className = "review-card-name";
+        name.textContent = review.customer_name || "Customer";
+
+        const date = document.createElement("span");
+        date.className = "review-card-date";
+
+        if (review.created_at) {
+          const reviewDate = new Date(review.created_at);
+
+          date.textContent = Number.isNaN(reviewDate.getTime())
+            ? ""
+            : reviewDate.toLocaleDateString("en-IN", {
+                day: "numeric",
+                month: "short",
+                year: "numeric"
+              });
+        }
+
+        footer.append(name, date);
+        card.append(stars, message, footer);
+        reviewsList.appendChild(card);
+      });
+
+    } catch (error) {
+      console.error("Public reviews loading error:", error);
+    }
+  }
+
+  loadApprovedReviews();
+
 
   /* ---------- CURRENT YEAR ---------- */
 
