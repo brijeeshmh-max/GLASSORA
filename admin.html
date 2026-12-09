@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="GLASSORA administration dashboard"
+    >
+
+    <title>Admin Dashboard | GLASSORA</title>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <main class="admin-container">
+
+        <!-- ADMIN LOGIN -->
+
+        <section id="adminLoginSection" class="admin-login">
+
+            <div class="admin-brand">
+                <span class="brand-name">GLASSORA</span>
+                <span class="brand-label">ADMINISTRATION</span>
+            </div>
+
+            <div class="login-heading">
+                <p class="eyebrow">SECURE ACCESS</p>
+                <h1>Welcome back.</h1>
+                <p>Sign in to manage your business enquiries and customer reviews.</p>
+            </div>
+
+            <form id="adminLoginForm">
+
+                <div class="form-group">
+                    <label for="adminUsername">Username</label>
+                    <input
+                        type="text"
+                        id="adminUsername"
+                        name="username"
+                        placeholder="Enter admin username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input
+                        type="password"
+                        id="adminPassword"
+                        name="password"
+                        placeholder="Enter admin password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="adminLoginButton">
+                    Sign In
+                </button>
+
+                <p id="adminLoginStatus" role="status"></p>
+
+            </form>
+
+            <p class="login-footer">
+                GLASSORA &copy; 2026
+            </p>
+
+        </section>
+
+
+        <!-- ADMIN DASHBOARD -->
+
+        <section id="adminDashboardSection" hidden>
+
+            <header class="dashboard-header">
+
+                <div class="admin-brand">
+                    <span class="brand-name">GLASSORA</span>
+                    <span class="brand-label">ADMINISTRATION</span>
+                </div>
+
+                <div class="admin-account">
+                    <span>Administrator</span>
+                    <button type="button" id="adminLogoutButton">
+                        Sign Out
+                    </button>
+                </div>
+
+            </header>
+
+
+            <div class="dashboard-content">
+
+                <div class="dashboard-heading">
+                    <p class="eyebrow">OVERVIEW</p>
+                    <h1>Dashboard</h1>
+                    <p>Manage your enquiries and customer feedback.</p>
+                </div>
+
+
+                <!-- DASHBOARD NAVIGATION -->
+
+                <nav class="dashboard-nav" aria-label="Dashboard sections">
+
+                    <button
+                        type="button"
+                        class="dashboard-tab active"
+                        data-section="enquiries"
+                    >
+                        Enquiries
+                    </button>
+
+                    <button
+                        type="button"
+                        class="dashboard-tab"
+                        data-section="reviews"
+                    >
+                        Reviews
+                    </button>
+
+                </nav>
+
+
+                <!-- ENQUIRIES SECTION -->
+
+                <section id="enquiriesSection" class="dashboard-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">CUSTOMER PROJECTS</p>
+                            <h2>Enquiries</h2>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="refreshEnquiriesButton"
+                        >
+                            Refresh
+                        </button>
+                    </div>
+
+                    <p id="enquiriesStatus" role="status">
+                        Loading enquiries...
+                    </p>
+
+                    <div id="enquiriesList"></div>
+
+                </section>
+
+
+                <!-- REVIEWS SECTION -->
+
+                <section
+                    id="reviewsSection"
+                    class="dashboard-section"
+                    hidden
+                >
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">CUSTOMER FEEDBACK</p>
+                            <h2>Reviews</h2>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="refreshReviewsButton"
+                        >
+                            Refresh
+                        </button>
+                    </div>
+
+                    <p id="reviewsStatus" role="status">
+                        Loading reviews...
+                    </p>
+
+                    <div id="reviewsList"></div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="admin.js"></script>
+
+</body>
+</html>

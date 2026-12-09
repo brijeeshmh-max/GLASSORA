@@ -1,0 +1,12 @@
+from supabase import create_client
+
+from app.database import settings
+
+
+supabase = create_client(
+    settings.supabase_url,
+    settings.supabase_service_role_key,
+)
+
+
+BUCKET_NAME = "project-references"
