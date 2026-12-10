@@ -1,6 +1,6 @@
-
+﻿
 /* =========================================
-   V-LLEC — GLASSORA AI ASSISTANT
+   V-LLEC â€” GLASSORA AI ASSISTANT
    Frontend and API connection
 ========================================= */
 
@@ -112,7 +112,7 @@
     isLoading = loading;
     input.disabled = loading;
     sendButton.disabled = loading;
-    sendButton.textContent = loading ? "…" : "➤";
+    sendButton.textContent = loading ? "â€¦" : "âž¤";
   }
 
   /* ---------- SEND MESSAGE ---------- */
@@ -198,7 +198,7 @@
     button.addEventListener("click", () => {
       if (isLoading) return;
 
-      input.value = button.textContent.replace("↗", "").trim();
+      input.value = button.textContent.replace("â†—", "").trim();
       sendMessage();
     });
   });
@@ -224,3 +224,4 @@
   });
 
 })();
+
