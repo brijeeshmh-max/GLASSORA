@@ -12,8 +12,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="vllec.css">
+
+<script src="script.js" defer></script>
+<script src="vllec.js" defer></script>
 </head>
 
 <body>
@@ -1304,5 +1307,118 @@
 
   </div>
 
+
+  
+<!-- =====================================
+     V-LLEC — GLASSORA AI ASSISTANT
+====================================== -->
+
+<button
+  class="vllec-launcher"
+  id="vllecLauncher"
+  type="button"
+  aria-label="Open V-LLEC assistant"
+  aria-expanded="false"
+  aria-controls="vllecPanel"
+>
+  <span class="vllec-launcher-label">ASK V-LLEC</span>
+</button>
+
+<section
+  class="vllec-panel"
+  id="vllecPanel"
+  role="dialog"
+  aria-modal="false"
+  aria-labelledby="vllecTitle"
+  aria-hidden="true"
+>
+  <header class="vllec-header">
+    <div class="vllec-brand">
+      <div>
+        <div class="vllec-brand-name" id="vllecTitle">V-LLEC</div>
+        <div class="vllec-brand-subtitle">
+          GLASSORA INTELLIGENT ASSISTANT
+        </div>
+      </div>
+    </div>
+
+    <button
+      class="vllec-close"
+      id="vllecClose"
+      type="button"
+      aria-label="Close assistant"
+    >×</button>
+  </header>
+
+  <div class="vllec-intro">
+    Explore glass solutions, understand your options, and plan your project.
+    English and தமிழ் supported.
+  </div>
+
+  <div
+    class="vllec-messages"
+    id="vllecMessages"
+    role="log"
+    aria-live="polite"
+    aria-relevant="additions"
+  >
+    <div class="vllec-message assistant">
+      <span class="vllec-message-label">V-LLEC / YOUR GLASS GUIDE</span>
+      <div>
+        Welcome to GLASSORA.
+
+        Every space has a different perspective. Tell me what you're planning,
+        and I'll help you explore the right glass solutions.
+      </div>
+    </div>
+
+    <div class="vllec-suggestions" id="vllecSuggestions">
+      <span class="vllec-suggestions-label">EXPLORE A TOPIC</span>
+
+      <button class="vllec-suggestion" type="button">
+        I'm planning a glass balcony railing <span>↗</span>
+      </button>
+
+      <button class="vllec-suggestion" type="button">
+        Show me shower enclosure options <span>↗</span>
+      </button>
+
+      <button class="vllec-suggestion" type="button">
+        I need glass doors or partitions <span>↗</span>
+      </button>
+
+      <button class="vllec-suggestion" type="button">
+        What glass solutions do you offer? <span>↗</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="vllec-input-area">
+    <div class="vllec-form">
+      <textarea
+        class="vllec-input"
+        id="vllecInput"
+        rows="1"
+        maxlength="2000"
+        placeholder="Ask about glass solutions..."
+        aria-label="Your message"
+      ></textarea>
+
+      <button
+        class="vllec-send"
+        id="vllecSend"
+        type="button"
+        aria-label="Send message"
+      >➤</button>
+    </div>
+  </div>
+
+  <div class="vllec-footer">
+    AI-ASSISTED GUIDANCE · FINAL SPECIFICATIONS CONFIRMED BY GLASSORA
+    <br>
+    <a href="#inquiry">Prefer a project enquiry? Contact us.</a>
+  </div>
+</section>
 </body>
 </html>
+
