@@ -1,4 +1,3 @@
-
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -6,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import Base, engine
 from app import models
-from app.routes import enquiries, reviews, admin
+from app.routes import enquiries, reviews, admin, chat
 
 
 @asynccontextmanager
@@ -51,6 +50,7 @@ app.add_middleware(
 app.include_router(enquiries.router)
 app.include_router(reviews.router)
 app.include_router(admin.router)
+app.include_router(chat.router)
 
 
 @app.get("/")
