@@ -1,3 +1,4 @@
+
 [project]
 name = "brijeeshapp"
 version = "0.1.0"
@@ -13,3 +14,8 @@ dependencies = [
     "sqlalchemy>=2.1.10",
     "supabase>=2.34.1",
 ]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+exclude = ["documents*"]
